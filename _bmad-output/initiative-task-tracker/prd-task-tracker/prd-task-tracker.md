@@ -100,7 +100,7 @@ All bands are **[ASSUMPTION: proposed by the PM, not yet reacted to by a person]
 
 ## Invariants
 
-- **INV-1 — One deployable service:** The app builds, tests and runs as one TypeScript service. `npm run typecheck`, `npm test` and `npm run build` pass in `CI / verify`, and `deploy-dev.yml` deploys it with no manual step.
+- **INV-1 — One deployable service:** The app builds, tests and runs as one TypeScript service. `typecheck`, `test` and `build` npm scripts exist and pass in `CI / verify` (CI runs them with `--if-present`, so a missing script would pass silently and counts as a failure here), and `deploy-dev.yml` deploys it with no manual step.
 - **INV-2 — Tests with behaviour:** Every new behaviour merges with automated tests covering it. No story is accepted on manual checks alone.
 - **INV-3 — Closed status set:** A task's status is always exactly one of `todo`, `in-progress`, `done`. No epic adds a status without changing this PRD (see OQ-1).
 - **INV-4 — One overdue rule:** "Overdue" means due date before today and status not `done`; a task with no due date is never overdue. The list highlight, filters and dashboard count compute it from one shared definition, never disagree, and CI tests the boundary cases (due today, `done` but past due, no due date).
@@ -152,7 +152,7 @@ stateDiagram-v2
 
 | System | What crosses | Owner of the other side |
 |---|---|---|
-| GitHub Actions `CI / verify` ([ci.yml](../../../.github/workflows/ci.yml)) | npm `typecheck`, `test`, `build` scripts must exist and pass | Repository owner |
+| GitHub Actions `CI / verify` ([ci.yml](../../../.github/workflows/ci.yml)) | npm `typecheck`, `test`, `build` scripts must exist and pass. Today only `typecheck` exists, and CI skips missing scripts (INV-1) | Repository owner |
 | Dev deploy ([deploy-dev.yml](../../../.github/workflows/deploy-dev.yml)) | A `deploy:dev` script or a replaced deploy step, plus build artefact | Repository owner. The deploy target is undecided (OQ-5) |
 | Browser | The web UI | Team members and leads |
 
@@ -231,6 +231,7 @@ Saved for this epic:
 | "Overdue" computed differently in list and dashboard | INV-4: one shared definition, tested in CI |
 | No auth means anyone with the URL can edit | INV-7: dev-only and non-sensitive data; auth is in "Later" |
 | Placeholder deploy step means "deployed to dev" is not actually true | OQ-5 resolved in E01; INV-1 requires a working deploy |
+| CI skips missing `test`/`build` scripts, so a green check can hide absent tests | INV-1 and INV-2: E01 adds both scripts and the first test before any other story merges |
 | Spreadsheet stays in use (OKR-2 misses) | Counter-metric on form effort; spreadsheet import held in "Later" |
 
 ## Assumptions
