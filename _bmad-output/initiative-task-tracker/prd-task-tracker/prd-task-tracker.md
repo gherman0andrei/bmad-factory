@@ -175,6 +175,8 @@ flowchart LR
     D -->|E01| E[List shows new assignee]
 ```
 
+If E03 is deferred (OQ-6), UJ-1 starts at the task list filtered to overdue, high priority. OKR-1 still holds, because it depends only on E02 and E01.
+
 **UJ-2 — Member adds and progresses own work.** Sam, a team member, starts with new work in mind. Sam creates a task with title, priority and due date (E01), finds it in the list filtered by assignee (E02), and moves it from `todo` through `in-progress` to `done` (E01).
 
 **UJ-3 — Lead checks the team's state.** Lena opens the dashboard to read counts by status and overdue (E03), then searches the list for a specific task (E02).
