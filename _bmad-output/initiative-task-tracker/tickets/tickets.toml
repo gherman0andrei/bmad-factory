@@ -1,0 +1,24 @@
+# Epics of initiative-task-tracker, adopted verbatim from the PRD epic map (E01..E03). Table order is build order.
+
+[[epic]]
+id = 1
+slug = "epic-task-records"
+title = "Task records"
+description = "A member creates a task and a lead changes its assignee on the dev environment, with the app running as one service from CI to dev and tests in CI."
+covers = ["R1"]
+
+[[epic]]
+id = 2
+slug = "epic-task-list"
+title = "Task list"
+description = "A lead filters seeded tasks to overdue high-priority work and reaches the edit form in one step, in a list that sorts, searches, filters and highlights overdue tasks."
+covers = ["R2"]
+after = [{ epic = 1, needs = "the stored Task model, the tasks API with the overdue flag, and the edit form at /tasks/:id" }]
+
+[[epic]]
+id = 3
+slug = "epic-dashboard"
+title = "Dashboard"
+description = "A lead reads task counts by status and the overdue count, which match the list, and clicks through to the matching list view."
+covers = ["R3"]
+after = [{ epic = 1, needs = "the stored Task model and the shared overdue rule" }, { epic = 2, needs = "the list page and the list-query schema for link-through" }]
