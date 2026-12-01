@@ -7,17 +7,37 @@
     "factory:architecture": "tsx .sandcastle/architecture.mts",
     "factory:delivery": "tsx .sandcastle/delivery.mts",
     "sandbox:build": "sandcastle docker build-image --image-name sandcastle:bmad-factory --dockerfile .sandcastle/Dockerfile",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json",
+    "test": "vitest run",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "start": "node dist/server/server/main.js",
+    "seed": "tsx src/server/seed/run.ts",
+    "dev": "concurrently -n server,client \"tsx watch src/server/main.ts\" \"vite\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "fastify": "5.12.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
   "devDependencies": {
     "@ai-hero/sandcastle": "^0.14.1",
     "@types/node": "^26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "concurrently": "10.0.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "zod": "^4.6.7"
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   },
   "private": true,
   "type": "module"

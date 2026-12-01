@@ -77,3 +77,4 @@ This story delivers R4 and the API half of R3 (the `overdue` flag on every retur
 ## Notes
 
 - Open question: OQ-8 — how many sample users and real or fictional names; the builder uses a small fictional set until answered (a seed-constant change, AD-6).
+- Story 1.1 left no Fastify error handler: body-parse errors (e.g. malformed JSON, even on unknown /api paths) and thrown errors return Fastify's default shape; add a setErrorHandler mapping to the { error: { code, message, fields? } } envelope (VALIDATION_FAILED / INTERNAL).
