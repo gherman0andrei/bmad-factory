@@ -13,7 +13,12 @@ function readPort(value: string | undefined): number {
   return port;
 }
 
-export const config: Config = {
-  port: readPort(process.env.PORT),
-  logLevel: process.env.LOG_LEVEL || 'info',
-};
+/** Builds the config from an environment object (exported for tests). */
+export function loadConfig(env: NodeJS.ProcessEnv): Config {
+  return {
+    port: readPort(env.PORT),
+    logLevel: env.LOG_LEVEL || 'info',
+  };
+}
+
+export const config: Config = loadConfig(process.env);

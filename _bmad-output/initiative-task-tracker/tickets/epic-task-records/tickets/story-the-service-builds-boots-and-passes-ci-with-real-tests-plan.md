@@ -157,3 +157,44 @@ Status: built
 - The implementer confirmed that a throwing entry makes the built-service test fail, and that `npm run dev` proxies `/api`.
 
 **Residual risks:** `npm test` runs a full build (about 8 s) and overwrites `dist/`. The deploy clause of INV-1 stays unmet until story 1.6.
+
+## Code Review
+
+### 2026-12-01
+
+**Code review complete.** 0 `decision-needed`, 6 `patch`, 22 `defer`, 4 rejected. (Lenses: blind-hunter, edge-case-hunter, verification-gap, intent-alignment; `package-lock.json` excluded from the reviewed diff.)
+
+- [x] [Review][Patch] Not-found handler query-string and `/api`-prefix edges untested [src/server/app.test.ts] — added `/api?x=1`, `/api/nope?x=1` (envelope) and `/apix`, `/api-docs`, `/tasks/abc?x=1` (index.html) cases.
+- [x] [Review][Patch] `PORT`/`LOG_LEVEL` parsing untested and untestable (computed at import) [src/server/config.ts] — added `loadConfig(env)`; new `src/server/config.test.ts` covers defaults and rejected inputs.
+- [x] [Review][Patch] Graceful SIGTERM shutdown never asserted [src/server/built-service.test.ts] — last test sends SIGTERM and asserts exit code 0, no signal, within 5 s.
+- [x] [Review][Patch] Built client assets not verified to be served [src/server/built-service.test.ts] — test fetches every `<script src>` from the built index.html and asserts 200 JavaScript.
+- [x] [Review][Patch] `npm run build` in the test has no timeout and blocks the hook timeout [src/server/built-service.test.ts] — `execSync` now has `timeout: 150_000`.
+- [x] [Review][Patch] Built-service test boots a hard-coded path, not the `start` script [src/server/built-service.test.ts] — the entry now comes from `package.json` `scripts.start`.
+- [x] [Review][Defer] Missing static asset served as 200 index.html [src/server/app.ts] — deferred: low; `index.html` is served `max-age=0` and there are no lazy chunks.
+- [x] [Review][Defer] No cache headers for hashed assets [src/server/app.ts] — deferred: low, performance only.
+- [x] [Review][Defer] Vite dev proxy hardcodes port 3000 / `localhost` [vite.config.ts] — deferred: low, dev inconvenience.
+- [x] [Review][Defer] `PORT=0` accepted [src/server/config.ts] — deferred: low.
+- [x] [Review][Defer] `LOG_LEVEL` not validated [src/server/config.ts] — deferred: low; pino fails loudly at boot.
+- [x] [Review][Defer] `@types/node` ^26 ahead of Node 22 runtime [package.json] — deferred: pre-existing on main.
+- [x] [Review][Defer] Client tsconfig lacks `vite/client` types / `isolatedModules` [tsconfig.client.json] — deferred: low; story 1.4 adds client code.
+- [x] [Review][Defer] No `'error'` listener on spawned child [src/server/built-service.test.ts] — deferred: low; test still fails, only with a less clear message.
+- [x] [Review][Defer] `dist/server` never cleaned; test files emitted to dist [package.json] — deferred: low; CI builds fresh.
+- [x] [Review][Defer] Design Notes not-found sketch is stale (`startsWith('/api')`) [this plan] — deferred: low, doc drift.
+- [x] [Review][Defer] `dist/client` without `index.html` gives plain-text 404 [src/server/main.ts] — deferred: low, partial build only.
+- [x] [Review][Defer] `sendFile` failure at request time falls to Fastify's text 404 [src/server/app.ts] — deferred: low.
+- [x] [Review][Defer] No error handler for body-parse/thrown errors [src/server/app.ts] — deferred: out of scope, noted on story 1.3.
+- [x] [Review][Defer] `app.close()` has no forced-exit timeout [src/server/main.ts] — deferred: low; no onClose hooks yet, deploy is story 1.6.
+- [x] [Review][Defer] SIGTERM during `listen` can race into exit 1 [src/server/main.ts] — deferred: low.
+- [x] [Review][Defer] Free-port TOCTOU in built-service test [src/server/built-service.test.ts] — deferred: low, rare flake.
+- [x] [Review][Defer] `npm test` rebuilds `dist/` under a running local server [src/server/built-service.test.ts] — deferred: low.
+- [x] [Review][Defer] CI does not require the scripts to exist (`--if-present`) [.github/workflows/ci.yml] — deferred: out of scope; story forbids editing ci.yml.
+- [x] [Review][Defer] R2 (typecheck coverage) and R5 (no tests fails) checked by hand only — deferred: low.
+- [x] [Review][Defer] Build runs twice in CI (test + build) — deferred: low.
+- [x] [Review][Defer] (dup) missing asset → HTML, edge-case-hunter [src/server/app.ts] — deferred: same as above.
+- [x] [Review][Defer] (dup) `PORT=0`/`LOG_LEVEL`/proxy PORT from edge-case-hunter and verification-gap — deferred: same as above.
+
+**Rejected**
+- `?? ''` fallback after `split('?')[0]` is unused — harmless defensive default.
+- `/%61pi`, `//api`, `/API` not treated as API — false: these are not API routes the client calls; routing is case-sensitive.
+- GET/HEAD-only SPA fallback narrows "any non-/api path" — deliberate, recorded in the plan; a fix would edit the intent.
+- (dup) missing-asset finding counted once above.

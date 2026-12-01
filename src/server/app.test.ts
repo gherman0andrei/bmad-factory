@@ -106,4 +106,17 @@ describe('buildApp with a client dir', () => {
     expectNotFoundEnvelope(await app.inject({ method: 'POST', url: '/api/x/y' }));
     expectNotFoundEnvelope(await app.inject({ method: 'GET', url: '/api' }));
   });
+
+  it('unknown /api paths with a query string keep the 404 envelope', async () => {
+    expectNotFoundEnvelope(await app.inject({ method: 'GET', url: '/api?x=1' }));
+    expectNotFoundEnvelope(await app.inject({ method: 'GET', url: '/api/nope?x=1' }));
+  });
+
+  it('paths that only start with the letters "api" fall back to index.html', async () => {
+    for (const url of ['/apix', '/api-docs', '/tasks/abc?x=1']) {
+      const res = await app.inject({ method: 'GET', url });
+      expect(res.statusCode).toBe(200);
+      expect(res.body).toBe(INDEX_HTML);
+    }
+  });
 });
