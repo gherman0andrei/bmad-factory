@@ -1,0 +1,14 @@
+# Stories of epic-dashboard (E03). Table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A lead reads team counts on the dashboard and jumps to the matching list"
+description = "The dashboard at /dashboard shows how many tasks are in each status and how many are overdue, from the same query service as the list, and each count opens the matching filtered list. It replaces the /dashboard placeholder from story 1.4."
+verify = "On seeded data each dashboard count equals the number of rows the linked list shows, including the overdue count across the boundary cases, and each count opens that list in one click."
+covers = ["R1", "R2"]
+after = ["1.3", "2.1", "2.2"]
+hitl = false
+risk = "medium"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-4, AD-7, AD-11)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Explicitly deferred decisions"]
+refine = true

@@ -1,0 +1,80 @@
+# Stories of epic-task-records (E01). Table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The service builds, boots and passes CI with real tests"
+description = "The repo gains one Fastify + React service whose test, build, start, seed and dev scripts exist, so CI fails on a broken test, a missing test, or a build that cannot boot and answer the health check. Every other story builds on these scripts."
+verify = "Run npm run typecheck, npm test and npm run build; npm start answers GET /api/health with 200 and serves the client shell; deleting all tests makes npm test fail."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "medium"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-1, AD-2, AD-10)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Consistency conventions", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Stack"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Tasks share one model, one set of rules and one overdue rule"
+description = "The shared module defines the Task and User types, the status and priority values, the create and update rules, and the overdue rule with its boundary cases tested, for the server and client to import."
+verify = "npm test runs the shared tests: valid and invalid task inputs, and every overdue boundary case including a date that differs between UTC and the team timezone."
+covers = ["R2", "R3"]
+after = [1]
+hitl = false
+risk = "high"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-3, AD-4, AD-6)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Consistency conventions"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Seeded tasks are stored and served by the API"
+description = "Tasks and sample users live in SQLite, a fresh instance seeds them, and the API lists and returns tasks with their overdue flag and lists the users. Stories 4, 5 and epics 2 and 3 read through this API; story 2.1 relies on the seed holding an overdue high-priority task."
+verify = "Start a fresh instance: GET /api/users lists the sample users, GET /api/tasks returns seed tasks covering every status, priority and overdue case with the overdue flag, and restarting keeps them."
+covers = ["R3", "R4"]
+after = [2]
+hitl = false
+risk = "medium"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-4, AD-5, AD-6, AD-8)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Structural seed and operations"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "A member creates a task through a validated form"
+description = "A member fills the form at /tasks/new and saves a task the server stores, or sees each field's message when the server refuses the input; the client router with every AD-11 path, and placeholder /tasks and /dashboard pages for epics 2 and 3 to replace, lands here."
+verify = "In the running app, create a task with title, priority, due date and assignee and see it saved; submit a blank title and see the field message; POST the same bad input to the API and get VALIDATION_FAILED."
+covers = ["R5"]
+after = [3]
+hitl = false
+risk = "medium"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-3, AD-6, AD-11)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Consistency conventions"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A lead edits and reassigns a task"
+description = "Opening /tasks/:id shows a task in the form; a lead changes its status, assignee or any other field, saves, and sees the saved values. Epic 2's list rows open this page."
+verify = "Open a seeded task, move it from todo to done and back, reassign it to another sample user then to none, and see each change after reload; an unknown task id shows not found."
+covers = ["R6"]
+after = [4]
+hitl = false
+risk = "medium"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-3, AD-6, AD-11)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Consistency conventions"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "A green main deploys the service to dev"
+description = "A green main deploys the service to the dev environment with no manual step, and a missing script or failed deploy turns the run red. A person chooses the dev target and puts its credentials in the GitHub dev environment first."
+verify = "After a merge to main, the deploy run is green and GET /api/health on dev returns 200; a task created on dev survives the next deploy."
+covers = ["R7"]
+after = [3, 4]
+hitl = true
+risk = "medium"
+unknown = "Where does dev run, does it give persistent storage for DATA_DIR, is it reachable only inside the company network, and does it need a container image (AQ-1, AQ-3, PRD OQ-5)?"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Structural seed and operations", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-1, AD-5, AD-10)"]
+refine = true

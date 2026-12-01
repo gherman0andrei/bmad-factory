@@ -1,0 +1,27 @@
+# Stories of epic-task-list (E02). Table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A lead filters the list down to overdue high-priority work"
+description = "The list at /tasks shows every task, filters by status, assignee, priority and overdue through the URL and the shared list-query schema, highlights overdue tasks, and opens a row's edit form in one click. It replaces the /tasks placeholder from story 1.4, and epic 3 links into this list."
+verify = "On freshly seeded data, open /tasks, filter to overdue and high priority, see only highlighted overdue high-priority tasks, click one and land on its edit form; reload keeps the filters."
+covers = ["R1", "R2", "R3", "R5"]
+after = ["1.3", "1.5"]
+hitl = false
+risk = "high"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-4, AD-7, AD-8, AD-11)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Contract index"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Anyone sorts and searches the task list"
+description = "The list sorts by any shown column in either direction and narrows to tasks matching a search text, with both kept in the URL beside the filters."
+verify = "On seeded data, sort by due date both ways, search a word from one task's title in mixed case and see only matching tasks, combine with a status filter, and reload to keep it all."
+covers = ["R4"]
+after = [1]
+hitl = false
+risk = "low"
+references = ["architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md (AD-7)", "architecture — _bmad-output/initiative-task-tracker/arch-spine-task-tracker/arch-spine-task-tracker.md, section Explicitly deferred decisions"]
+refine = true
