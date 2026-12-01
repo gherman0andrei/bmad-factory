@@ -29,7 +29,7 @@ sources:
 - [Shared nouns and seams](#shared-nouns-and-seams): Task, User, Status, Priority; CI and dev deploy
 - [Journeys](#journeys): UJ-1..UJ-3
 - [Epic map](#epic-map): E01 Task records, E02 Task list, E03 Dashboard
-- [Deferred decisions and risks](#deferred-decisions-and-risks): open questions (OQ-1..), risks
+- [Deferred decisions and risks](#deferred-decisions-and-risks): open questions (OQ-1..OQ-9), risks
 - [Assumptions](#assumptions): every inference made without a person present
 
 ## Problem and users
@@ -70,7 +70,7 @@ All bands are **[ASSUMPTION: proposed by the PM, not yet reacted to by a person]
 **Counter-metrics.**
 
 - **Quality gate.** Every merged story passes `CI / verify` (typecheck, tests, build). This keeps OKR-1 and OKR-2 honest, so speed is not bought with untested behaviour (brief: tests for every new behaviour).
-- **Data entry burden.** Creating a task through the form takes no more than about 30 s for a member. This keeps OKR-2 honest by stopping heavy validation from pushing people back to the spreadsheet. [ASSUMPTION]
+- **Data entry burden.** Creating a task through the form takes no more than about 30 s for a member, timed in the same walkthrough as OKR-1. This keeps OKR-2 honest by stopping heavy validation from pushing people back to the spreadsheet. [ASSUMPTION]
 
 ## Scope and non-goals
 
@@ -103,7 +103,7 @@ All bands are **[ASSUMPTION: proposed by the PM, not yet reacted to by a person]
 - **INV-1 — One deployable service:** The app builds, tests and runs as one TypeScript service. `npm run typecheck`, `npm test` and `npm run build` pass in `CI / verify`, and `deploy-dev.yml` deploys it with no manual step.
 - **INV-2 — Tests with behaviour:** Every new behaviour merges with automated tests covering it. No story is accepted on manual checks alone.
 - **INV-3 — Closed status set:** A task's status is always exactly one of `todo`, `in-progress`, `done`. No epic adds a status without changing this PRD (see OQ-1).
-- **INV-4 — One overdue rule:** "Overdue" means due date before today and status not `done`. The list highlight, filters and dashboard count compute it from one shared definition, never disagree, and CI tests the boundary cases (due today, `done` but past due).
+- **INV-4 — One overdue rule:** "Overdue" means due date before today and status not `done`; a task with no due date is never overdue. The list highlight, filters and dashboard count compute it from one shared definition, never disagree, and CI tests the boundary cases (due today, `done` but past due, no due date).
 - **INV-5 — Assignees are known users:** A task's assignee is either empty or one of the fixed sample users. No free-text assignees. [ASSUMPTION: unassigned is allowed]
 - **INV-6 — Server-side validation:** Every task write is validated on the server against the same rules the form shows. The client is never the only guard.
 - **INV-7 — No auth, no secrets in data:** v1 has no authentication and is reachable only in the dev environment. No real personal or sensitive data goes into it. [ASSUMPTION: dev is not publicly exposed; see OQ-5]
@@ -141,6 +141,7 @@ erDiagram
 stateDiagram-v2
     [*] --> todo
     todo --> in_progress
+    todo --> done
     in_progress --> done
     in_progress --> todo
     done --> in_progress
@@ -221,6 +222,7 @@ Saved for this epic:
 | **OQ-6 — Ship E03 in release 1?** | Keep the dashboard in the first release or defer it behind E01 and E02? | Product owner | Backlog slicing |
 | **OQ-7 — OKR bands and adoption measure** | Confirm the proposed bands for OKR-1 and OKR-2 and who runs the timed walkthrough and adoption count | Team lead / product owner | Before delivery starts |
 | **OQ-8 — Sample users** | How many sample users, and real team names or fictional ones? | Product owner | E01 refinement |
+| **OQ-9 — Is dev where the team works?** | OKR-2 has the team tracking real work in the app, but v1 runs only in dev with no auth (INV-7). Is the dev environment acceptable as the team's working instance, or does adoption wait for a hosted environment with auth? | Product owner with repository owner | Before OKR-2 is read |
 
 **Risks to the whole**
 
@@ -239,8 +241,8 @@ Made headless, with no person present. Each needs confirming in review.
 - **OKR-1 and OKR-2:** All bands were proposed by the PM. Measurement is manual: a timed walkthrough and a spreadsheet-vs-app count, because v1 has no analytics.
 - **OKR counter-metric:** The ~30 s form-entry ceiling.
 - **INV-5:** A task may be unassigned.
-- **INV-7:** The dev environment is not publicly exposed.
-- **Shared nouns:** Priority values are `low`, `medium`, `high`. Due date is optional. Status can move between any two values.
+- **INV-7:** The dev environment is not publicly exposed, and the team's task titles and descriptions are not sensitive enough to rule out using it for real work (OQ-9).
+- **Shared nouns:** Priority values are `low`, `medium`, `high`. Due date is optional. Status can move between any two values. A task with no due date is never overdue (INV-4).
 - **Journeys:** The named people (Lena, Sam) and their flows are inferred from the brief's roles.
 - **Scope:** "Blocked" is treated as an open question (OQ-1), not a status. Workload view, delete/archive and spreadsheet import are held in "Later".
 - **Epic map:** The three-epic split, with E01 also carrying the service skeleton and CI-to-dev path.
