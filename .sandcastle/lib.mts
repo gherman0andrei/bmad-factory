@@ -26,8 +26,15 @@ export const PROMPTS = "./.sandcastle/prompts";
 export const agent = () => sandcastle.claudeCode(MODEL);
 export const box = () => docker({ imageName: IMAGE });
 
-// `gh auth setup-git` lets `git push` inside the sandbox use GH_TOKEN.
-const setupGit = { command: "gh auth setup-git || true" };
+// `gh auth setup-git` lets `git push` inside the sandbox use GH_TOKEN. That credential helper
+// only covers HTTPS, and the sandbox has no SSH keys, so SSH remotes (git@host:…) are rewritten
+// to HTTPS inside the sandbox only — the host's remote config is left alone.
+const setupGit = {
+  command:
+    'h="${GH_HOST:-github.com}"; gh auth setup-git || true; ' +
+    'git config --global url."https://$h/".insteadOf "git@$h:"; ' +
+    'git config --global --add url."https://$h/".insteadOf "ssh://git@$h/"',
+};
 export const planningHooks = { sandbox: { onSandboxReady: [setupGit] } };
 export const buildHooks = {
   sandbox: { onSandboxReady: [setupGit, { command: "npm ci || npm install" }] },
