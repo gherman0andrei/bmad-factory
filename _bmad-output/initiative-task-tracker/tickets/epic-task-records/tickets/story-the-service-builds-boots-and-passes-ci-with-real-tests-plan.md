@@ -3,7 +3,7 @@ title: 'The service builds, boots and passes CI with real tests'
 type: chore
 ticket: '1'
 created: '2026-12-01'
-status: built
+status: done
 baseline_revision: '46d18f5ee4ece8afc9ed58213cf1e1b22c99c37a'
 route: full
 route_source: auto
