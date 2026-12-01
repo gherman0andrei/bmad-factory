@@ -1,0 +1,24 @@
+{
+  "name": "bmad-factory",
+  "version": "1.0.0",
+  "description": "BMAD Method + Sandcastle software factory: brief -> PRD -> architecture -> stories -> PRs -> dev",
+  "scripts": {
+    "factory:prd": "tsx .sandcastle/prd.mts",
+    "factory:architecture": "tsx .sandcastle/architecture.mts",
+    "factory:delivery": "tsx .sandcastle/delivery.mts",
+    "sandbox:build": "sandcastle docker build-image --image-name sandcastle:bmad-factory --dockerfile .sandcastle/Dockerfile",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@ai-hero/sandcastle": "^0.14.1",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "type": "module"
+}

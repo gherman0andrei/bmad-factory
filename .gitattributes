@@ -1,0 +1,3 @@
+# Agents edit files inside a Linux sandbox; keep LF everywhere so diffs stay clean.
+* text=auto eol=lf
+*.png binary
